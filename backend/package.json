@@ -1,0 +1,36 @@
+{
+    "name": "code-guardian",
+    "version": "1.0.0",
+    "description": "High-performance Trivy security scanner wrapper with stream-based processing",
+    "main": "dist/index.js",
+    "scripts": {
+        "build": "tsc",
+        "start": "node dist/index.js",
+        "dev": "ts-node src/index.ts"
+    },
+    "keywords": [
+        "trivy",
+        "security",
+        "scanner",
+        "streaming"
+    ],
+    "license": "MIT",
+    "dependencies": {
+        "bullmq": "^5.68.0",
+        "express": "^4.18.2",
+        "mongodb": "^6.3.0",
+        "stream-json": "^1.8.0",
+        "uuid": "^9.0.0",
+        "zod": "^4.3.6",
+        "dotenv": "^16.3.1",
+        "cors": "^2.8.5"
+    },
+    "devDependencies": {
+        "@types/express": "^4.17.21",
+        "@types/node": "^20.10.0",
+        "@types/uuid": "^9.0.7",
+        "@types/stream-json": "^1.7.8",
+        "@types/cors": "^2.8.17",
+        "typescript": "^5.3.2"
+    }
+}

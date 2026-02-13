@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: code-guardian-backend
+    ports:
+      - "3001:3001"
+    env_file:
+      - backend/.env
+    depends_on:
+      - mongodb
+      - redis
+    mem_limit: 200m
+
+  frontend:
+    build: ./frontend
+    container_name: code-guardian-frontend
+    ports:
+      - "50000:50000"
+    env_file:
+      - frontend/.env
+    depends_on:
+      - backend
+    mem_limit: 100m
+
+  mongodb:
+    image: mongo:7
+    container_name: code-guardian-mongodb
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: codeguardian
+      MONGO_INITDB_ROOT_PASSWORD: codeguardian123
+      MONGO_INITDB_DATABASE: codeguardian
+    volumes:
+      - mongodb_data:/data/db
+
+  redis:
+    image: redis:7-alpine
+    container_name: code-guardian-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+
+volumes:
+  mongodb_data:
+  redis_data:
